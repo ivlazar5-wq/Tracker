@@ -8,60 +8,35 @@
   <meta name="apple-mobile-web-app-title" content="Мой Трекер">
   <title>Мой Трекер</title>
   <style>
-    :root {
-      --bg: #f2f2f7;
-      --card: #ffffff;
-      --text: #1c1c1e;
-      --muted: #8e8e93;
-      --accent: #007aff;
-      --green: #34c759;
-      --red: #ff3b30;
-      --orange: #ff9500;
-      --border: #e5e5ea;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 90px; }
-    h1 { font-size: 24px; margin: 10px 0 16px; }
-    h2 { font-size: 18px; margin: 0 0 12px; }
-    .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .row { display: flex; gap: 8px; margin-bottom: 10px; }
-    input, select, button {
-      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border);
-      font-size: 16px; background: #fff; color: var(--text);
-    }
-    button { background: var(--accent); color: #fff; border: none; font-weight: 600; cursor: pointer; }
-    button:active { opacity: 0.8; }
-    .btn-red { background: var(--red); }
-    .btn-green { background: var(--green); }
-    .btn-small { padding: 6px 10px; font-size: 13px; width: auto; border-radius: 8px; }
-    .summary { display: flex; justify-content: space-between; text-align: center; }
-    .summary div { flex: 1; }
-    .summary span { display: block; font-size: 12px; color: var(--muted); }
-    .summary strong { font-size: 18px; }
-    .list-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--border);
-    }
-    .list-item:last-child { border-bottom: none; }
-    .tab-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(10px); border-top: 1px solid var(--border);
-      display: flex; padding: 8px 0 22px; z-index: 100;
-    }
-    .tab-btn {
-      flex: 1; background: none; color: var(--muted); border: none;
-      font-size: 12px; padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 4px;
-    }
-    .tab-btn.active { color: var(--accent); }
-    .tab-icon { font-size: 20px; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .progress-bar { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; margin-top: 8px; }
-    .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.3s; }
+    :root { --bg:#f2f2f7; --card:#fff; --text:#1c1c1e; --muted:#8e8e93; --accent:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500; --border:#e5e5ea; }
+    * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:16px 16px 90px; }
+    h1 { font-size:24px; margin:10px 0 16px; }
+    h2 { font-size:18px; margin:0 0 12px; }
+    .card { background:var(--card); border-radius:16px; padding:16px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+    .row { display:flex; gap:8px; margin-bottom:10px; }
+    input, select, button { width:100%; padding:12px; border-radius:12px; border:1px solid var(--border); font-size:16px; background:#fff; color:var(--text); }
+    button { background:var(--accent); color:#fff; border:none; font-weight:600; cursor:pointer; }
+    .btn-red { background:var(--red); }
+    .btn-green { background:var(--green); }
+    .btn-small { padding:6px 10px; font-size:13px; width:auto; border-radius:8px; }
+    .summary { display:flex; justify-content:space-between; text-align:center; }
+    .summary div { flex:1; }
+    .summary span { display:block; font-size:12px; color:var(--muted); }
+    .summary strong { font-size:18px; }
+    .list-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); }
+    .list-item:last-child { border-bottom:none; }
+    .tab-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(255,255,255,0.95); border-top:1px solid var(--border); display:flex; padding:8px 0 22px; z-index:100; }
+    .tab-btn { flex:1; background:none; color:var(--muted); border:none; font-size:12px; padding:4px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .tab-btn.active { color:var(--accent); }
+    .tab-icon { font-size:20px; }
+    .section { display:none; }
+    .section.active { display:block; }
+    .progress-bar { height:10px; background:var(--border); border-radius:5px; overflow:hidden; margin-top:8px; }
+    .progress-fill { height:100%; background:var(--green); width:0%; transition:width 0.3s; }
   </style>
 </head>
 <body>
-
   <div id="tab-budget" class="section active">
     <h1>Семейный бюджет</h1>
     <div class="card summary">
@@ -69,28 +44,17 @@
       <div><span>Расходы</span><strong id="b-exp" style="color:var(--red)">0 ₽</strong></div>
       <div><span>Баланс</span><strong id="b-bal">0 ₽</strong></div>
     </div>
-
     <div class="card">
       <h2>Новая операция</h2>
       <div class="row">
-        <select id="b-type">
-          <option value="exp">Расход (-)</option>
-          <option value="inc">Доход (+)</option>
-        </select>
+        <select id="b-type"><option value="exp">Расход (-)</option><option value="inc">Доход (+)</option></select>
         <input type="number" id="b-amount" placeholder="Сумма, ₽">
       </div>
-      <div class="row">
-        <input type="text" id="b-cat" placeholder="Категория (Продукты, Зарплата...)">
-      </div>
-      <button onclick="addBudget()">Добавить запись</button>
+      <div class="row"><input type="text" id="b-cat" placeholder="Категория (Продукты, Зарплата)"></div>
+      <button type="button" id="btn-add-b">Добавить запись</button>
     </div>
-
-    <div class="card">
-      <h2>История операций</h2>
-      <div id="b-list"></div>
-    </div>
+    <div class="card"><h2>История операций</h2><div id="b-list"></div></div>
   </div>
-
   <div id="tab-invest" class="section">
     <h1>Инвестиции</h1>
     <div class="card summary">
@@ -98,40 +62,21 @@
       <div><span>Сейчас</span><strong id="i-val">0 ₽</strong></div>
       <div><span>Прибыль</span><strong id="i-prof">0 ₽</strong></div>
     </div>
-
     <div class="card">
       <h2>Добавить актив</h2>
-      <div class="row">
-        <input type="text" id="i-name" placeholder="Название (Сбер, ОФЗ)">
-        <input type="number" id="i-qty" placeholder="Кол-во">
-      </div>
-      <div class="row">
-        <input type="number" id="i-buy" placeholder="Цена покупки">
-        <input type="number" id="i-now" placeholder="Текущая цена">
-      </div>
-      <button onclick="addAsset()">Добавить в портфель</button>
+      <div class="row"><input type="text" id="i-name" placeholder="Название (Сбер, ОФЗ)"><input type="number" id="i-qty" placeholder="Кол-во"></div>
+      <div class="row"><input type="number" id="i-buy" placeholder="Цена покупки"><input type="number" id="i-now" placeholder="Текущая цена"></div>
+      <button type="button" id="btn-add-i">Добавить в портфель</button>
     </div>
-
-    <div class="card">
-      <h2>Мой портфель</h2>
-      <div id="i-list"></div>
-    </div>
-
+    <div class="card"><h2>Мой портфель</h2><div id="i-list"></div></div>
     <div class="card">
       <h2>Калькулятор капитала</h2>
-      <div class="row">
-        <input type="number" id="c-start" placeholder="Старт, ₽" value="50000">
-        <input type="number" id="c-month" placeholder="В месяц, ₽" value="10000">
-      </div>
-      <div class="row">
-        <input type="number" id="c-rate" placeholder="Ставка % год" value="15">
-        <input type="number" id="c-years" placeholder="Лет" value="5">
-      </div>
-      <button class="btn-green" onclick="calcInvest()">Рассчитать итог</button>
+      <div class="row"><input type="number" id="c-start" placeholder="Старт, ₽" value="50000"><input type="number" id="c-month" placeholder="В месяц, ₽" value="10000"></div>
+      <div class="row"><input type="number" id="c-rate" placeholder="Ставка % год" value="15"><input type="number" id="c-years" placeholder="Лет" value="5"></div>
+      <button type="button" class="btn-green" id="btn-calc">Рассчитать итог</button>
       <p id="c-res" style="margin:12px 0 0; font-weight:600; text-align:center;"></p>
     </div>
   </div>
-
   <div id="tab-fit" class="section">
     <h1>Спорт и калории</h1>
     <div class="card">
@@ -142,106 +87,72 @@
       </div>
       <div class="progress-bar"><div id="f-bar" class="progress-fill"></div></div>
       <div class="row" style="margin-top:12px; margin-bottom:0;">
-        <input type="number" id="f-goal-input" placeholder="Дневная норма ккал">
-        <button class="btn-small" onclick="setGoal()">Сохранить цель</button>
+        <input type="number" id="f-goal-input" placeholder="Норма ккал">
+        <button type="button" class="btn-small" id="btn-goal">Сохранить</button>
       </div>
     </div>
-
     <div class="card">
-      <h2>Питание (прием пищи)</h2>
-      <div class="row">
-        <input type="text" id="food-name" placeholder="Блюдо (Овсянка, Курица)">
-        <input type="number" id="food-kcal" placeholder="Ккал">
-      </div>
-      <button onclick="addFood()">Добавить еду</button>
+      <h2>Питание</h2>
+      <div class="row"><input type="text" id="food-name" placeholder="Блюдо"><input type="number" id="food-kcal" placeholder="Ккал"></div>
+      <button type="button" id="btn-add-food">Добавить еду</button>
       <div id="food-list" style="margin-top:10px;"></div>
     </div>
-
     <div class="card">
       <h2>Тренировка</h2>
-      <div class="row">
-        <input type="text" id="w-name" placeholder="Упражнение (Жим, Бег)">
-        <input type="text" id="w-detail" placeholder="Подходы/вес (3x12 60кг)">
-      </div>
-      <div class="row">
-        <input type="number" id="w-kcal" placeholder="Потрачено ккал">
-      </div>
-      <button class="btn-green" onclick="addWorkout()">Записать тренировку</button>
+      <div class="row"><input type="text" id="w-name" placeholder="Упражнение"><input type="text" id="w-detail" placeholder="Подходы/вес"></div>
+      <div class="row"><input type="number" id="w-kcal" placeholder="Потрачено ккал"></div>
+      <button type="button" class="btn-green" id="btn-add-w">Записать тренировку</button>
       <div id="w-list" style="margin-top:10px;"></div>
     </div>
   </div>
-
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('budget', this)">
-      <span class="tab-icon">💰</span><span>Бюджет</span>
-    </button>
-    <button class="tab-btn" onclick="switchTab('invest', this)">
-      <span class="tab-icon">📈</span><span>Инвестиции</span>
-    </button>
-    <button class="tab-btn" onclick="switchTab('fit', this)">
-      <span class="tab-icon">💪</span><span>Тренировки</span>
-    </button>
+    <button type="button" class="tab-btn active" data-tab="budget"><span class="tab-icon">💰</span><span>Бюджет</span></button>
+    <button type="button" class="tab-btn" data-tab="invest"><span class="tab-icon">📈</span><span>Инвестиции</span></button>
+    <button type="button" class="tab-btn" data-tab="fit"><span class="tab-icon">💪</span><span>Тренировки</span></button>
   </div>
-
   <script>
-    let data = JSON.parse(localStorage.getItem('myTrackerData')) || {
-      budget: [],
-      assets: [],
-      foods: [],
-      workouts: [],
-      goal: 2200
-    };
-
-    function save() {
-      localStorage.setItem('myTrackerData', JSON.stringify(data));
-      renderAll();
+    var data = { budget: [], assets: [], foods: [], workouts: [], goal: 2200 };
+    try { var saved = localStorage.getItem('myTrackerData'); if (saved) data = JSON.parse(saved); } catch (e) {}
+    function save() { try { localStorage.setItem('myTrackerData', JSON.stringify(data)); } catch (e) {} renderAll(); }
+    var tabs = document.querySelectorAll('.tab-btn');
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener('click', function() {
+        var target = this.getAttribute('data-tab');
+        var secs = document.querySelectorAll('.section');
+        for (var i = 0; i < secs.length; i++) secs[i].classList.remove('active');
+        for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove('active');
+        document.getElementById('tab-' + target).classList.add('active');
+        this.classList.add('active');
+      });
     }
-
-    function switchTab(tab, el) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + tab).classList.add('active');
-      el.classList.add('active');
-    }
-
-    function addBudget() {
-      const type = document.getElementById('b-type').value;
-      const amount = parseFloat(document.getElementById('b-amount').value);
-      const cat = document.getElementById('b-cat').value.trim() || 'Прочее';
+    document.getElementById('btn-add-b').addEventListener('click', function() {
+      var type = document.getElementById('b-type').value;
+      var amount = parseFloat(document.getElementById('b-amount').value);
+      var cat = document.getElementById('b-cat').value.trim() || 'Прочее';
       if (!amount || amount <= 0) return;
-      data.budget.unshift({ id: Date.now(), type, amount, cat, date: new Date().toLocaleDateString('ru-RU') });
-      document.getElementById('b-amount').value = '';
-      document.getElementById('b-cat').value = '';
-      save();
-    }
-
-    function delItem(arr, id) {
-      data[arr] = data[arr].filter(x => x.id !== id);
-      save();
-    }
-
-    function addAsset() {
-      const name = document.getElementById('i-name').value.trim();
-      const qty = parseFloat(document.getElementById('i-qty').value);
-      const buy = parseFloat(document.getElementById('i-buy').value);
-      const now = parseFloat(document.getElementById('i-now').value) || buy;
+      data.budget.unshift({ id: Date.now(), type: type, amount: amount, cat: cat, date: new Date().toLocaleDateString('ru-RU') });
+      document.getElementById('b-amount').value = ''; document.getElementById('b-cat').value = ''; save();
+    });
+    document.getElementById('btn-add-i').addEventListener('click', function() {
+      var name = document.getElementById('i-name').value.trim();
+      var qty = parseFloat(document.getElementById('i-qty').value);
+      var buy = parseFloat(document.getElementById('i-buy').value);
+      var now = parseFloat(document.getElementById('i-now').value) || buy;
       if (!name || !qty || !buy) return;
-      data.assets.unshift({ id: Date.now(), name, qty, buy, now });
-      ['i-name','i-qty','i-buy','i-now'].forEach(id => document.getElementById(id).value = '');
-      save();
-    }
-
-    function calcInvest() {
-      let s = parseFloat(document.getElementById('c-start').value) || 0;
-      const m = parseFloat(document.getElementById('c-month').value) || 0;
-      const r = (parseFloat(document.getElementById('c-rate').value) || 0) / 100 / 12;
-      const y = parseFloat(document.getElementById('c-years').value) || 0;
-      for (let i = 0; i < y * 12; i++) { s = (s + m) * (1 + r); }
+      data.assets.unshift({ id: Date.now(), name: name, qty: qty, buy: buy, now: now });
+      document.getElementById('i-name').value = ''; document.getElementById('i-qty').value = '';
+      document.getElementById('i-buy').value = ''; document.getElementById('i-now').value = ''; save();
+    });
+    document.getElementById('btn-calc').addEventListener('click', function() {
+      var s = parseFloat(document.getElementById('c-start').value) || 0;
+      var m = parseFloat(document.getElementById('c-month').value) || 0;
+      var r = (parseFloat(document.getElementById('c-rate').value) || 0) / 100 / 12;
+      var y = parseFloat(document.getElementById('c-years').value) || 0;
+      for (var i = 0; i < y * 12; i++) { s = (s + m) * (1 + r); }
       document.getElementById('c-res').innerText = 'Итоговый капитал: ' + Math.round(s).toLocaleString('ru-RU') + ' ₽';
-    }
-
-    function setGoal() {
-      const g = parseInt(document.getElementById('f-goal-input').value);
+    });
+    document.getElementById('btn-goal').addEventListener('click', function() {
+      var g = parseInt(document.getElementById('f-goal-input').value);
       if (g > 0) { data.goal = g; document.getElementById('f-goal-input').value = ''; save(); }
-    }
-
+    });
+    document.getElementById('btn-add-food').addEventListener('click', function() {
